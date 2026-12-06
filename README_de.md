@@ -530,7 +530,7 @@ Starter fest verdrahtet.
 
 ### Modellsonde und Provider-Fallback
 
-Wenn [COMA](https://github.com/ellmos-ai/coma) seine E01-Sitzungs-API bereitstellt,
+Wenn [COMA](https://github.com/open201miles/coma) seine E01-Sitzungs-API bereitstellt,
 bezieht TASKPLAN Anbieter-argv, Fähigkeitsfilter, Sondenbau und Prozess-Cleanup
 aus diesem gemeinsamen Vertrag.
 TASKPLAN bleibt für Rollen, Prompts und Host-Konfiguration zuständig. Fehlt COMA
@@ -693,10 +693,10 @@ python -m pytest tests/ -q
 
 `taskplan` ist Teil des [`ellmos-ai`](https://github.com/ellmos-ai)-Ökosystems unter dem Dach von [`open-bricks`](https://github.com/open-bricks):
 
-- [gardener](https://github.com/ellmos-ai/gardener) — Organisches Gedächtnis und quellenübergreifender Wissensindex
-- [workflowhooker](https://github.com/ellmos-ai/workflowhooker) — Deterministische Hook- und Lifecycle-Automatisierung für LLM-Workflows
-- [sqlite-transit-sync](https://github.com/ellmos-ai/sqlite-transit-sync) — Lokaler SQLite-Snapshot-Transport und Merge-Engine
-- [ticket-master](https://github.com/ellmos-ai/ticket-master) — Eigenständige Ticket- und Vorgangsverwaltung
+- [gardener](https://github.com/open201miles/gardener) — Organisches Gedächtnis und quellenübergreifender Wissensindex
+- [workflowhooker](https://github.com/open201miles/workflowhooker) — Deterministische Hook- und Lifecycle-Automatisierung für LLM-Workflows
+- [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) — Lokaler SQLite-Snapshot-Transport und Merge-Engine
+- [ticket-master](https://github.com/open201miles/ticket-master) — Eigenständige Ticket- und Vorgangsverwaltung
 - [open-bricks](https://github.com/open-bricks) — Dachorganisation für modulare Entwicklerwerkzeuge
 
 ## Lizenz
