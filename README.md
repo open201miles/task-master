@@ -508,7 +508,7 @@ the launcher.
 
 ### Model probe and provider fallback
 
-When [COMA](https://github.com/ellmos-ai/coma) exposes its E01 session API,
+When [COMA](https://github.com/open201miles/coma) exposes its E01 session API,
 TASKPLAN delegates provider argv, capability filtering, probe construction and
 process cleanup to that shared contract. TASKPLAN still owns roles, prompts and
 host configuration. If COMA is missing or too old, `launch` prints `[FALLBACK]`
@@ -663,10 +663,10 @@ python -m pytest tests/ -q
 
 `taskplan` is part of the [`ellmos-ai`](https://github.com/ellmos-ai) ecosystem under the [`open-bricks`](https://github.com/open-bricks) umbrella:
 
-- [gardener](https://github.com/ellmos-ai/gardener) — Organic memory and cross-source knowledge index
-- [workflowhooker](https://github.com/ellmos-ai/workflowhooker) — Deterministic hook and lifecycle automation for LLM workflows
-- [sqlite-transit-sync](https://github.com/ellmos-ai/sqlite-transit-sync) — Local SQLite snapshot transport and merge engine
-- [ticket-master](https://github.com/ellmos-ai/ticket-master) — Standalone ticket and issue tracking
+- [gardener](https://github.com/open201miles/gardener) — Organic memory and cross-source knowledge index
+- [workflowhooker](https://github.com/open201miles/workflowhooker) — Deterministic hook and lifecycle automation for LLM workflows
+- [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) — Local SQLite snapshot transport and merge engine
+- [ticket-master](https://github.com/open201miles/ticket-master) — Standalone ticket and issue tracking
 - [open-bricks](https://github.com/open-bricks) — Umbrella organization for modular development tools
 
 ## License

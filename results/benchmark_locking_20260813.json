@@ -5,7 +5,7 @@
     "python": "3.12.10",
     "implementation": "CPython",
     "platform": "Windows-11-10.0.26200-SP0",
-    "repository": "ellmos-ai/task-master",
+    "repository": "open201miles/task-master",
     "git_revision": "87b8da044e9efcb97cc11f6ef46f6760c0f12420"
   },
   "scope": {

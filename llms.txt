@@ -2,7 +2,7 @@
 
 > Last-checked: 2026-10-24
 
-task-master (ehemals `taskplan`, Repo: `ellmos-ai/task-master`) ist eine Python-Bibliothek (≥ 3.10, zero dependencies, stdlib only) für deterministische Aufgaben- und Rollenauswahl für LLM-Agenten-Frameworks im `ellmos-ai`-Ökosystem.
+task-master (ehemals `taskplan`, Repo: `open201miles/task-master`) ist eine Python-Bibliothek (≥ 3.10, zero dependencies, stdlib only) für deterministische Aufgaben- und Rollenauswahl für LLM-Agenten-Frameworks im `ellmos-ai`-Ökosystem.
 
 ## Kern-Dokumentation
 
@@ -20,7 +20,7 @@ task-master (ehemals `taskplan`, Repo: `ellmos-ai/task-master`) ist eine Python-
 - `taskplan.selector`: Deterministischer Zustandsautomat (`next_bundle()`) zur rollenspezifischen Aufgabenauswahl nach Aufwand und Projekt-Rotation.
 - `taskplan.locks`: Dreidimensionale Lock-Verwaltung (`LazyLockView`, `scan_lockmaster`) zur Verhinderung von Agenten-Kollisionen.
 - `taskplan.client`: Python-Client für SQLite- und Dateien-Backends.
-- `taskplan.launcher`: Nutzt optional die [COMA-E01-Sitzungs-API](https://github.com/ellmos-ai/coma)
+- `taskplan.launcher`: Nutzt optional die [COMA-E01-Sitzungs-API](https://github.com/open201miles/coma)
   für die Planung von Anbieterbefehlen und Sonden. Fehlt COMA oder ist die Version
   inkompatibel, greift der eingebaute Fallback.
 - `taskplan.review_pool`: hostlokaler, rollenspezifischer Siegel- und

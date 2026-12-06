@@ -140,7 +140,7 @@ Stand: 2026-07-27 — umgesetzt; die Punkte bleiben als Betriebsnachweis erhalte
 - [x] **Rücktransfer-Richtung — umgesetzt in 0.7.0 (Nutzerentscheid E01):** KEIN neues
   Modul `agent-launcher` (existiert bereits: `ellmos-ai/agent-launcher`, Claude-only, benannte
   Dauerprozesse). Heimat der Provider-Mechanik (argv je CLI, Sonde, Fallback-Kette, Starter-
-  Generator) wird **COMA** (`ellmos-ai/coma`, verifizierte Adapter claude/codex/agy); task-master
+  Generator) wird **COMA** (`open201miles/coma`, verifizierte Adapter claude/codex/agy); task-master
   0.7 konsumiert die optionale COMA-Sitzungs-API, `taskplan launch` bleibt Fassade. Tickets:
   T-20260906-463096841 (E01), T-20260906-737455509 (clutch als wählbare Fallback-Autorität),
   T-20260906-833934205 (`roles[]` in v2), T-20260906-249053451 (Starter ticket-master/system-auditor).

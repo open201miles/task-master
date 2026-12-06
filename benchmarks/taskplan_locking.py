@@ -218,7 +218,7 @@ def run_benchmark(workers: int = 4, tasks_per_worker: int = 20,
         "python": platform.python_version(),
         "implementation": platform.python_implementation(),
         "platform": platform.platform(),
-        "repository": "ellmos-ai/task-master",
+        "repository": "open201miles/task-master",
         "git_revision": _git_revision(),
     }
     return {
