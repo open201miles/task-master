@@ -7,7 +7,7 @@
   "category": "control",
   "kind": "library",
   "status": "active",
-  "visibility": "public-candidate",
+  "visibility": "public",
   "provides": [
     "tasks.default",
     "tasks.workflow",
