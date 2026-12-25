@@ -219,8 +219,8 @@ class TestClutchLauncher(unittest.TestCase):
         mock_api = mock.Mock()
         mock_api.resolve_clutch_candidates.return_value = (
             (
-                Candidate(provider="agy", model="gemini-4-hydrogen", effort="high", source="clutch"),
-                Candidate(provider="codex", model="gpt-6.2-astra", effort="high", source="clutch"),
+                Candidate(provider="agy", model="gemini-helium", effort="high", source="clutch"),
+                Candidate(provider="codex", model="gpt-6.3-astra", effort="high", source="clutch"),
             ),
             (),
         )
@@ -228,7 +228,7 @@ class TestClutchLauncher(unittest.TestCase):
         mock_api.ordered_candidates = lambda primary, provider_default=None, fallbacks=(): (primary,) + tuple(fallbacks)
         mock_api.available_candidates = lambda candidates, which=None, allow_unverified=False: (candidates, ())
         mock_api.build_session_plan.return_value = mock.Mock(
-            commands=(("agy", "--model", "gemini-4-hydrogen", "--effort", "high", "--prompt-interactive", "hi"),)
+            commands=(("agy", "--model", "gemini-helium", "--effort", "high", "--prompt-interactive", "hi"),)
         )
 
         asked = []
@@ -252,7 +252,7 @@ class TestClutchLauncher(unittest.TestCase):
         self.assertEqual(len(asked), 1)
         self.assertIn("[Enter = clutch]", asked[0])
         self.assertIn("[5] clutch", asked[0])
-        self.assertIn("[KETTE] 1. agy gemini-4-hydrogen/high (clutch)", out.getvalue())
+        self.assertIn("[KETTE] 1. agy gemini-helium/high (clutch)", out.getvalue())
 
     def test_stale_agy_model_auto_heals_from_live_models(self):
         mock_api = mock.Mock()
@@ -261,20 +261,20 @@ class TestClutchLauncher(unittest.TestCase):
             (primary,) + ((provider_default,) if provider_default else ()) + tuple(fallbacks)
         )
         mock_api.available_candidates = lambda candidates, which=None, allow_unverified=False: (candidates, ())
-        live_models = ("gemini-4-carbon", "gemini-4-neon", "gemini-4-hydrogen")
+        live_models = ("gemini-4-carbon", "gemini-4-neon", "gemini-helium")
         with mock.patch("taskplan.launcher._coma_api", return_value=mock_api), \
                 mock.patch("taskplan.launcher.runtime_profile",
-                           return_value={"model": "gemini-3.7-flash", "reasoning_effort": "high"}), \
+                           return_value={"model": "gemini-4-hydrogen", "reasoning_effort": "high"}), \
                 mock.patch("taskplan.launcher._discover_live_provider_models", return_value=live_models):
             out = io.StringIO()
             with redirect_stdout(out):
                 chain, _ = _candidates(
-                    "operator", "agy", model="", effort="", fallback=True,
+                    "tasksolver", "agy", model="", effort="", fallback=True,
                     env=self.env, explicit_provider=True,
                 )
         self.assertIn("nicht mehr in lokaler CLI", out.getvalue())
         self.assertEqual(chain[0].provider, "agy")
-        self.assertEqual(chain[0].model, "gemini-4-carbon")
+        self.assertEqual(chain[0].model, "gemini-helium")
         # Same-provider live fallback models follow before cross-provider fallbacks
         self.assertEqual(chain[1].provider, "agy")
-        self.assertEqual(chain[1].model, "gemini-4-neon")
+        self.assertEqual(chain[1].model, "gemini-4-carbon")

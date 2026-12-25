@@ -664,11 +664,17 @@ def _preferred_live_model(
         return configured_model
     if configured_model:
         base = _strip_agy_suffix(configured_model) if provider == "agy" else configured_model
-        if base in live_models or configured_model in live_models:
+        # Gemini Helium ersetzt Gemini 4 Hydrogen und Argon [U 2026-12-19]
+        is_deprecated_agy = provider == "agy" and (
+            base in ("gemini-4-hydrogen", "gemini-4-argon") or base.startswith("gemini-3.")
+        )
+        if not is_deprecated_agy and (base in live_models or configured_model in live_models):
             return configured_model
     if provider == "agy":
         if key in _HEAVY_ROLES and "gemini-4-carbon" in live_models:
             return "gemini-4-carbon"
+        if "gemini-helium" in live_models:
+            return "gemini-helium"
         if "gemini-4-hydrogen" in live_models:
             return "gemini-4-hydrogen"
         return live_models[0]
