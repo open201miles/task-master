@@ -8,6 +8,11 @@
   "kind": "library",
   "status": "active",
   "visibility": "public",
+  "languages": ["de", "en"],
+  "docs": {
+    "readme": "README.md",
+    "doc_de": "README_de.md"
+  },
   "provides": [
     "tasks.default",
     "tasks.workflow",
