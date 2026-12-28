@@ -118,14 +118,16 @@ def remove_project(path: str, configured: str = "") -> bool:
     """Entfernt einen Eintrag. Loescht NICHTS auf der Platte — nur den Eintrag."""
     entries = load_registry(configured)
     target = Path(os.path.expandvars(path)).expanduser()
-    kept = []
-    removed = False
-    for entry in entries:
-        current = Path(os.path.expandvars(entry.path)).expanduser()
-        if current == target or str(current) == str(target):
-            removed = True
-            continue
-        kept.append(entry)
+    paths = [Path(os.path.expandvars(entry.path)).expanduser() for entry in entries]
+    # Prefer the exact spelling from a hand-edited registry. add_project stores
+    # the resolved path, e.g. /private/tmp instead of /tmp on macOS.
+    if target not in paths:
+        try:
+            target = target.resolve()
+        except (OSError, RuntimeError, ValueError):
+            return False
+    kept = [entry for entry, current in zip(entries, paths) if current != target]
+    removed = len(kept) != len(entries)
     if removed:
         save_registry(kept, configured)
     return removed

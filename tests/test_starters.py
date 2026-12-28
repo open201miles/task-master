@@ -198,7 +198,7 @@ class TestCentralLauncher(unittest.TestCase):
             )
         self.assertEqual(command[command.index("--model") + 1], "gpt-explicit")
         self.assertIn('model_reasoning_effort="xhigh"', command)
-        self.assertEqual(command[command.index("--cd") + 1], self.workdir)
+        self.assertEqual(command[command.index("--cd") + 1], str(Path(self.workdir).resolve()))
 
     def test_non_codex_provider_still_requires_taskplan_model(self):
         profile = dict(self.profile, provider="claude", model="")

@@ -97,6 +97,8 @@ When nothing is selectable, `next_bundle()` returns `None`. The loop ends as an
 
 ## Roles
 
+The [routing map](semantic-persona-routing.map.v1.json) gives hosts English and German word groups for the five module roles. For example, “Formulate the task” suggests TASKWRITER. The separate PingPong skill is a search candidate only. The map neither verifies installation nor starts tools or grants permissions.
+
 <p align="center">
   <img src="assets/comics/tasksolver.svg" alt="TASKSOLVER" width="30%"/>
   &nbsp;

@@ -47,6 +47,27 @@ class TestRegistryCrud(unittest.TestCase):
         self.assertTrue(remove_project(str(self.project), configured=self.file))
         self.assertEqual(load_registry(self.file), [])
 
+    def test_remove_resolves_the_same_project_spelling_as_add(self):
+        other = self.tmp / "anderes-projekt"
+        other.mkdir()
+        alias = other / ".." / self.project.name
+        add_project(str(alias), ".X", configured=self.file)
+        add_project(str(other), ".Y", configured=self.file)
+        self.assertTrue(remove_project(str(alias), configured=self.file))
+        self.assertEqual([e.root_id for e in load_registry(self.file)], [".Y"])
+        self.assertTrue(self.project.is_dir() and other.is_dir())
+
+    def test_manual_alias_takes_precedence_over_the_canonical_entry(self):
+        from taskplan.registry import save_registry
+
+        alias = self.project / ".." / self.project.name
+        add_project(str(self.project), ".X", configured=self.file)
+        entry, = load_registry(self.file)
+        import dataclasses
+        save_registry([entry, dataclasses.replace(entry, path=str(alias), root_id=".Y")], self.file)
+        self.assertTrue(remove_project(str(alias), configured=self.file))
+        self.assertEqual(load_registry(self.file), [entry])
+
     def test_remove_does_not_touch_disk(self):
         """`remove` entfernt den EINTRAG — nichts auf der Platte."""
         add_project(str(self.project), ".X", configured=self.file)

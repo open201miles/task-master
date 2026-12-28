@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Project paths / Projektpfade
+- Match the directory used at registration even through a path alias. An exact manual entry takes priority.
+- Die Projektliste erkennt den bei der Anmeldung verwendeten Pfad auch über einen Alias. Ein genauer manueller Eintrag hat Vorrang.
+
+### Role routing / Rollenwahl
+- English and German hints for five module roles. PingPong remains a search candidate only.
+- Deutsche und englische Hinweise für fünf Modulrollen. PingPong bleibt ein reiner Suchkandidat.
+
 ### Added (PB-1, BACH #3985)
 - `taskplan.return_policy` (`task-returns.v1`): reine Rückgabe-Buchhaltung für
   geleaste Tasks. `summarize_returns` liefert `return_count`, `last_return_reason`,
