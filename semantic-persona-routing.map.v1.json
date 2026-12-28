@@ -1,0 +1,118 @@
+{
+  "schema": "semantic-persona-routing.map.v1",
+  "roles": {
+    "coordinators": [
+      {
+        "id": "task-master",
+        "name": "Task coordination",
+        "description": "Coordinate task writing, solving, maintenance, role rotation and handoffs.",
+        "experts": ["tasksolver", "taskwriter", "maintainer", "operator", "pingpong"],
+        "personas": []
+      }
+    ],
+    "experts": [
+      {
+        "id": "tasksolver",
+        "source_ref": "task-master:tasksolver",
+        "name": "Task solver",
+        "description": "Work through and verify an existing task.",
+        "signals": [
+          ["ticket", "abarbeiten"],
+          ["aufgabe", "abarbeiten"],
+          ["aufgabe", "abschließen"],
+          ["complete", "task"],
+          ["complete", "ticket"],
+          ["finish", "task"]
+        ],
+        "parent_roles": ["task-master"],
+        "personas": [],
+        "endpoint_skills": [],
+        "candidate_skills": []
+      },
+      {
+        "id": "taskwriter",
+        "source_ref": "task-master:taskwriter",
+        "name": "Task writer",
+        "description": "Turn a request into a clearly worded task.",
+        "signals": [
+          ["ticket", "ausformulieren"],
+          ["aufgabe", "ausformulieren"],
+          ["ticket", "formulieren"],
+          ["aufgabe", "formulieren"],
+          ["formulate", "task"],
+          ["formulate", "ticket"],
+          ["draft", "task"],
+          ["draft", "ticket"]
+        ],
+        "parent_roles": ["task-master"],
+        "personas": [],
+        "endpoint_skills": [],
+        "candidate_skills": []
+      },
+      {
+        "id": "maintainer",
+        "source_ref": "task-master:maintainer",
+        "name": "Project maintainer",
+        "description": "Organize project files and directories.",
+        "signals": [
+          ["projektordner", "aufräumen"],
+          ["projektverzeichnis", "aufräumen"],
+          ["projektordner", "ordnen"],
+          ["organize", "project", "folders"],
+          ["tidy", "project", "directory"],
+          ["organise", "project", "folders"]
+        ],
+        "parent_roles": ["task-master"],
+        "personas": [],
+        "endpoint_skills": [],
+        "candidate_skills": []
+      },
+      {
+        "id": "operator",
+        "source_ref": "task-master:operator",
+        "name": "Task role operator",
+        "description": "Coordinate rotation between task roles.",
+        "signals": [
+          ["aufgabenrollen", "rotieren"],
+          ["aufgabenrollen", "abwechseln"],
+          ["rotate", "task", "roles"],
+          ["alternate", "task", "roles"]
+        ],
+        "parent_roles": ["task-master"],
+        "personas": [],
+        "endpoint_skills": [],
+        "candidate_skills": []
+      },
+      {
+        "id": "pingpong",
+        "source_ref": "task-master:pingpong",
+        "name": "PingPong",
+        "description": "Check the ListenSync channel for incoming calls.",
+        "signals": [
+          ["listensync", "prüfen"],
+          ["listensync", "kontrollieren"],
+          ["check", "listensync"],
+          ["inspect", "listensync"]
+        ],
+        "parent_roles": ["task-master"],
+        "personas": [],
+        "endpoint_skills": [],
+        "candidate_skills": [
+          {
+            "skill": "pingpong",
+            "resolution": "lexical-candidate"
+          }
+        ]
+      }
+    ]
+  },
+  "personas": [],
+  "skills": [
+    {
+      "id": "pingpong",
+      "name": "pingpong"
+    }
+  ],
+  "gaps": [],
+  "issues": []
+}

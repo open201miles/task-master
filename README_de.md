@@ -100,6 +100,8 @@ Ist nichts wählbar, gibt `next_bundle()` **`None`** zurück. Der Loop endet als
 
 ## Rollen
 
+Die [Rollenkarte](semantic-persona-routing.map.v1.json) enthält deutsche und englische Wortgruppen für die fünf Modulrollen. „Ticket ausformulieren“ schlägt zum Beispiel TASKWRITER vor. Der separate Skill PingPong ist nur ein Suchkandidat. Die Karte bestätigt keine Installation, startet keine Werkzeuge und erteilt keine Rechte.
+
 <p align="center">
   <img src="assets/comics/tasksolver.svg" alt="TASKSOLVER" width="30%"/>
   &nbsp;
